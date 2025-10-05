@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-dark text-light">
+    <div class="container text-center mt-4">
+        <h1><u>Bank App</u></h1>
+        <h4>Enter Transaction Amount</h4>
+        <input type="text" id="amount" class="form-control w-50 mx-auto mb-4" placeholder="Enter amount">
+        <h5>Your Account Balance: $<span id="balance">0</span></h5>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row text-center">
+            <!-- Receive Money Section -->
+            <div class="col-md-6 border-end border-light mb-4">
+                <h3 class="mb-3 text-success">Receive Money</h3>
+                <button class="btn btn-outline-light m-2 creditBtn">
+                    <img src="Visa_Inc.-Logo.wine.png" height="39" width="100">
+                </button>
+                <button class="btn btn-outline-light m-2 creditBtn">
+                    <img src="Mastercard-Logo.wine.png" height="39" width="100">
+                </button>
+                <button class="btn btn-outline-light m-2 debitBtn">
+                    <img src="BKash-bKash-Logo.wine.png" height="37" width="110">
+                </button>
+                <button class="btn btn-outline-light m-2 debitBtn">
+                    <img src="Google_Pay-Logo.wine.png" height="39" width="100">
+                </button>
+            </div>
+
+            <!-- Give Money Section -->
+            <div class="col-md-6 mb-4">
+                <h3 class="mb-3 text-danger">Give Money</h3>
+                <button class="btn btn-outline-light m-2 creditBtn">
+                    <img src="Visa_Inc.-Logo.wine.png" height="39" width="100">
+                </button>
+                <button class="btn btn-outline-light m-2 creditBtn">
+                    <img src="Mastercard-Logo.wine.png" height="39" width="100">
+                </button>
+                <button class="btn btn-outline-light m-2 debitBtn">
+                    <img src="BKash-bKash-Logo.wine.png" height="37" width="110">
+                </button>
+                <button class="btn btn-outline-light m-2 debitBtn">
+                    <img src="Google_Pay-Logo.wine.png" height="39" width="100">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const amountInput = document.getElementById("amount");
+        const balanceEl = document.getElementById("balance");
+
+        const creditButtons = document.querySelectorAll(".creditBtn");
+        const debitButtons = document.querySelectorAll(".debitBtn");
+
+        function updateBalance(type) {
+            const enteredAmount = parseInt(amountInput.value);
+            const currentBalance = parseInt(balanceEl.innerText);
+
+            if (isNaN(enteredAmount) || enteredAmount <= 0) {
+                alert("Please enter a valid amount!");
+                return;
+            }
+
+            let newBalance;
+            if (type === "credit") {
+                newBalance = currentBalance + enteredAmount;
+                balanceEl.style.color = "lightgreen";
+            } else if (type === "debit") {
+                if (enteredAmount > currentBalance) {
+                    alert("Insufficient balance!");
+                    return;
+                }
+                newBalance = currentBalance - enteredAmount;
+                balanceEl.style.color = "red";
+            }
+
+            balanceEl.innerText = newBalance;
+            amountInput.value = "";
+        }
+
+        creditButtons.forEach(btn => btn.addEventListener("click", () => updateBalance("credit")));
+        debitButtons.forEach(btn => btn.addEventListener("click", () => updateBalance("debit")));
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
